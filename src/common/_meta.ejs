@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="format-detection" content="telephone=no">
+  <title><%- meta.pageTitle %></title>
+  <link rel="canonical" href="<%- conf.path.domain %><%- meta.url %>">
+  <meta name="keywords" content="<%- meta.keywords %>">
+  <meta name="description" content="<%- meta.description %>">
+  <meta property="og:title" content="<%- meta.pageTitle %>">
+  <meta property="og:description" content="<%- meta.description %>">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="<%- conf.og.img %>">
+  <meta property="og:url" content="<%- conf.path.domain %><%- meta.url %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%- meta.pageTitle %>">
+
+  <script>
+    var ua = navigator.userAgent;
+    let domElem, list;
+    document.open();
+    if (ua.indexOf('iPhone') > 0 || ua.indexOf('iPod') > 0 || (ua.indexOf('Android') > 0) && (ua.indexOf('Mobile') >
+        0) || ua.indexOf('Windows Phone') > 0) { //スマートフォン
+      document.write('<meta name="viewport" content="width=device-width">');
+    } else if (ua.indexOf('iPad') > 0 || ua.indexOf('Android') > 0) { //旧iPad（iOS 12まで）＆androidタブレット
+      document.write('<meta content="width=1366" name="viewport">');
+      window.onload = function () { // bodyのiPadのクラスを付ける
+        domElem = document.getElementsByTagName("body");
+        domElem[0].classList.add('iPad');
+      };
+      // domElem.classList.add('iPad');
+    } else {
+      var agent = window.navigator.userAgent.toLowerCase();
+      var ipad = agent.indexOf('ipad') > -1 || agent.indexOf('macintosh') > -1 && 'ontouchend' in document;
+      if (ipad == true) { //新iPad（iOS 13～）
+        document.write('<meta content="width=1366" name="viewport">');
+        window.onload = function () { // bodyのiPadのクラスを付ける
+          domElem = document.getElementsByTagName("body");
+          domElem[0].classList.add('iPad');
+        };
+      } else { //PC
+        document.write('<meta content="width=1200" name="viewport">');
+      }
+    }
+    document.close();
+
+  </script>
+  <%_ if (conf.path.ico != '') { _%>
+  <link rel="icon" type="image/vnd.microsoft.icon" href="<%- conf.path.ico %>">
+  <%_ } _%>
+  <%_ if (conf.path.appico != '') { _%>
+  <link rel="apple-touch-icon-precomposed" sizes="152x152" href="<%- conf.path.appico %>">
+  <%_ } _%>
+
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebPage",
+      "name": "サイト名（サイト名を記載する）",
+      "logo": "<%- conf.path.domain %>/assets/img/common/logo.png（ヘッダーのロゴ画像のURLを記載する）",
+      "headline": "<%- meta.breadcrumb[meta.breadcrumb.length - 1].ttl %>",
+      "description": "<%- meta.description %>",
+      "url": "<%- conf.path.domain %><%- meta.url %>",
+      "breadcrumb": [
+        <% meta.breadcrumb.forEach(function(item,key){%><% key++ %>{
+          "@type": "ListItem",
+          "position": <%- key %>,
+          "name": "<%- item.ttl %>",
+          "item": "<%- conf.path.domain %><%- item.url %>"
+        }<% if(key != meta.breadcrumb.length){ %>,
+        <% }; %><% }); %>
+      ]
+    }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300..900&display=swap" rel="preload" as="style">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="<%- conf.path.css %>index.css">
+</head>
+
+<body>

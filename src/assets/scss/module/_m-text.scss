@@ -1,0 +1,13 @@
+@charset "utf-8";
+@use "sass:math";
+@use "foundation/_mixin-all" as *;
+
+.m-text {
+  padding-top: clampRem(20);
+  font-size: clampRem(16);
+  color: #717182;
+  @include sp {
+    padding-top: spVw(20);
+    font-size: spVw(26);
+  }
+}

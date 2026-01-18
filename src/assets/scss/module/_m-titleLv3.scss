@@ -1,0 +1,17 @@
+@charset "utf-8";
+@use "sass:math";
+@use "foundation/_mixin-all" as *;
+
+
+.m-titleLv3 {
+  font-size: clampRem(24);
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 2.5px;
+  &.text-left {
+    text-align: left;
+  }
+  @include sp {
+    font-size: spVw(34);
+  }
+}

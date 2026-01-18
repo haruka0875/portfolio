@@ -1,0 +1,128 @@
+@charset "utf-8";
+@use "sass:math";
+@use "foundation/_mixin-all" as *;
+
+
+.p-topKv {
+  padding: clampRem(250) 0 clampRem(200) 0;
+  @include sp {
+    padding: spVw(300) 0 spVw(300) 0;
+  }
+  &::after {
+    top: 0;
+    left: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    content: "";
+    background: linear-gradient(to bottom, rgba(#e8a, 1), rgba(#def, 0) 80%, rgba(white, 0.5));
+    transform: translate3d(0, 0, 0);
+  }
+  &__wave {
+    position: absolute;
+    top: 6.5%;
+    left: 30%;
+    width: clampRem(600);
+    height: clampRem(600);
+    margin-top: clampRem(-300);
+    background: #0af;
+    border-radius: 43%;
+    opacity: 0.4;
+    transform-origin: 50% 48%;
+    animation: drift 3000ms infinite linear;
+    @include sp {
+      top: spVw(580);
+      left: 13%;
+      width: spVw(550);
+      height: spVw(550);
+      margin-top: spVw(-350);
+    }
+    &.two {
+      background: yellow;
+      opacity: 0.3;
+      animation: drift 7000ms infinite linear;
+    }
+    &.three {
+      animation: drift 5000ms infinite linear;
+    }
+  }
+  &__box {
+    position: relative;
+    z-index: 10;
+  }
+  &__name {
+    font-size: clampRem(85);
+    font-weight: bold;
+    color: #fff;
+    text-align: center;
+    @include sp {
+      font-size: spVw(90);
+    }
+    & > span {
+      display: block;
+      font-size: clampRem(18);
+      font-weight: normal;
+      color: #fff;
+      @include sp {
+        font-size: spVw(28);
+      }
+    }
+  }
+  &__text {
+    padding: clampRem(50) 0;
+    font-size: clampRem(25);
+    color: #fff;
+    text-align: center;
+    @include sp {
+      padding: spVw(30) 0;
+      font-size: spVw(28);
+    }
+  }
+  &__details {
+    position: relative;
+    width: fit-content;
+    padding: 0 clampRem(15) 0 0;
+    margin: 0 auto;
+    font-size: clampRem(16);
+    @include sp {
+      padding: 0 spVw(15) 0 0;
+      font-size: spVw(26);
+    }
+    &::before {
+      position: absolute;
+      top: 5%;
+      right: clampRem(-20);
+      display: block;
+      width: clampRem(20);
+      height: clampRem(15);
+      content: "";
+      background: url("../img/arrow.png") no-repeat center center;
+      background-size: contain;
+      animation: floating-y 0.8s ease-in-out infinite alternate-reverse;
+      @include sp {
+        right: spVw(-20);
+        width: spVw(25);
+        height: spVw(20);
+      }
+    }
+    & > a {
+      color: #fff;
+    }
+  }
+}
+
+
+@keyframes floating-y {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(50%);
+  }
+}
+
+@keyframes drift {
+  from { transform: rotate(0deg); }
+  from { transform: rotate(360deg); }
+}

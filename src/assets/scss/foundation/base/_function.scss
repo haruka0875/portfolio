@@ -1,0 +1,50 @@
+@charset "utf-8";
+@use "sass:math";
+@use "foundation/base/_properties" as *;
+@function clampPx($maxSize) {
+  @if ($maxSize >= 0 ) {
+    @return clamp(
+      calc((#{$maxSize}*(#{$breakPoint}/#{$contentsPcWidth}))*1px),
+      calc(#{$maxSize}/#{$contentsPcWidth}*100vw),
+      $maxSize*1px
+    );
+  }
+  @else {
+    @return clamp(
+      $maxSize*1px,
+      calc(#{$maxSize}/#{$contentsPcWidth}*100vw),
+      calc((#{$maxSize}*(#{$breakPoint}/#{$contentsPcWidth}))*1px)
+    );
+  }
+}
+
+/*
+  px計算でのclamp用関数
+  記述例: width: clampRem(1200);
+          font-size: clampRem(20);
+*/
+@function clampRem($maxSize) {
+  @if ($maxSize >= 0 ) {
+    @return clamp(
+      calc((#{$maxSize}/(#{$contentsPcWidth}*#{$breakPoint}))/#{$base_fs}*1rem),
+      calc((#{$maxSize}/#{$contentsPcWidth}*100vw)),
+      calc(#{$maxSize}/#{$base_fs}*1rem)
+    );
+  }
+  @else {
+    @return clamp(
+      calc(#{$maxSize}/#{$base_fs}*1rem),
+      calc((#{$maxSize}/#{$contentsPcWidth}*100vw)),
+      calc((#{$maxSize}/(#{$contentsPcWidth}*#{$breakPoint}))/#{$base_fs}*1rem)
+    );
+  }
+}
+
+/*
+  vwの計算用関数（スマホ用）
+  記述例: width: spVw(200);
+          font-size: spVw(20);
+*/
+@function spVw($size) {
+  @return calc(#{$size}/#{$contentsSpWidth}*100vw);
+}

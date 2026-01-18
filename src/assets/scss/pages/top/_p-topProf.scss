@@ -1,0 +1,60 @@
+@charset "utf-8";
+@use "sass:math";
+@use "foundation/_mixin-all" as *;
+
+.p-topProf {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 clampRem(20);
+  margin-top: clampRem(100);
+  @include sp {
+    display: block;
+    margin-top: spVw(100);
+  }
+  &__box {
+    padding: clampRem(50);
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px 0px rgba(0, 0, 0, 0.35);
+    @include sp {
+      padding: spVw(50);
+      margin-top: spVw(50);
+    }
+  }
+  &__list {
+    & > li {
+      display: flex;
+      align-items: center;
+      height: clampRem(75);
+      padding: 0 clampRem(30);
+      margin-top: clampRem(15);
+      background: #e9ebef;
+      border-radius: clampRem(8);
+      @include sp {
+        height: spVw(130);
+        padding: 0 spVw(30);
+        margin-top: spVw(25);
+      }
+      &:nth-child(1) {
+        margin-top: clampRem(30);
+        @include sp {
+          margin-top: spVw(35);
+        }
+      }
+    }
+  }
+  &__listDetail {
+    padding-left: clampRem(20);
+    @include sp {
+      padding-left: spVw(30);
+      font-size: spVw(26);
+    }
+    & > span {
+      display: block;
+      font-weight: bold;
+      @include sp {
+        font-size: spVw(26);
+      }
+    }
+  }
+}

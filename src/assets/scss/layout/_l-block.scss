@@ -1,0 +1,17 @@
+@charset "utf-8";
+@use "sass:math";
+@use "foundation/_mixin-all" as *;
+
+.l-block {
+  width: clampRem(1080);
+  margin: 0 auto;
+  @include sp {
+    width: spVw(680);
+  }
+  &.mt {
+    margin-top: clampRem(150);
+    @include sp {
+      margin-top: spVw(200);;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+
+@charset "utf-8";
+/*foundation base*/
+@use "foundation/base/_initialize" as *;
+@use "foundation/base/_init" as *;
+
+/*layout*/
+@use "layout/*";
+
+/*module*/
+@use "module/**";
+
+/*pages*/
+@use "pages/**";
+
+/*utility*/
+@use "utility/*";
+
+
+.js-block {
+  opacity: 0;
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+  transform: translateY(100%);
+  &.is-active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

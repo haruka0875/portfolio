@@ -1,0 +1,85 @@
+@charset "utf-8";
+@use "sass:math";
+@use "foundation/_mixin-all" as *;
+
+.p-topWork {
+  margin-top: clampRem(80);
+  @include sp {
+    margin-top: spVw(100);
+  }
+  &__filter {
+    margin-top: clampRem(20);
+    @include sp {
+      margin-top: spVw(30);
+    }
+    & > button {
+      display: inline-block;
+      width: clampRem(190);
+      padding: clampRem(5) 0;
+      margin: 0 clampRem(20) clampRem(20) 0;
+      text-align: center;
+      background: #e9ebef;
+      border-radius: clampRem(5);
+      @include sp {
+        width: spVw(200);
+        padding: spVw(10) 0;
+        margin: 0 spVw(20) spVw(20) 0;
+        font-size: spVw(25);
+      }
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clampRem(30) clampRem(20);
+    margin-top: clampRem(50);
+    @include sp {
+      display: block;
+      margin-top: spVw(50);
+    }
+  }
+  &__listItem {
+    box-shadow: 0px 5px 15px 0px rgba(0, 0, 0, 0.35);
+    @include sp {
+      margin-top: spVw(50);
+    }
+  }
+  &__block {
+    padding: clampRem(30);
+    border-top: solid 3px #e9ebef;
+    @include sp {
+      padding: spVw(50);
+    }
+  }
+  &__ttl {
+    font-size: clampRem(20);
+    font-weight: bold;
+    @include sp {
+      font-size: spVw(30);
+    }
+  }
+  &__tag {
+    margin-top: clampRem(30);
+    @include sp {
+      margin-top: spVw(30);
+    }
+    & > span {
+      display: inline-block;
+      padding: clampRem(3) clampRem(10);
+      margin: 0 clampRem(10) clampRem(10) 0;
+      background: #e9ebef;
+      border-radius: clampRem(80);
+      @include sp {
+        padding: spVw(3) spVw(15);
+        margin: 0 spVw(10) spVw(10) 0;
+        font-size: spVw(23);
+      }
+      &:last-child {
+        margin: 0;
+      }
+    }
+  }
+}

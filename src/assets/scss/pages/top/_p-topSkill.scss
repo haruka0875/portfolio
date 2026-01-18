@@ -1,0 +1,68 @@
+@charset "utf-8";
+@use "sass:math";
+@use "foundation/_mixin-all" as *;
+
+.p-topSkill {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 clampRem(20);
+  margin-top: clampRem(100);
+  @include sp {
+    display: block;
+    margin-top: spVw(100);
+  }
+  &__box {
+    padding: clampRem(50);
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px 0px rgba(0, 0, 0, 0.35);
+    @include sp {
+      padding: spVw(50);
+      margin-top: spVw(50);
+    }
+  }
+  &__listItem {
+    padding-top: clampRem(20);
+    @include sp {
+      padding-top: spVw(20);
+    }
+  }
+  &__name {
+    display: flex;
+    justify-content: space-between;
+    font-size: clampRem(16);
+    @include sp {
+      font-size: spVw(26);
+    }
+    & > span {
+      display: inline-block;
+      color: #717182;
+      @include sp {
+        font-size: spVw(26);
+      }
+    }
+  }
+  &__graph {
+    width: 100%;
+    height: clampRem(10);
+    margin-top: clampRem(10);
+    background: #000;
+    @include sp {
+      height: spVw(10);
+    }
+    &.is-active {
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: growBar 2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+  }
+}
+
+@keyframes growBar {
+  from {
+    transform: scaleX(0); /* アニメーション開始時、棒の横幅は0（非表示） */
+  }
+  to {
+    transform: scaleX(1); /* アニメーション終了時、棒の横幅が100%に伸びる */
+  }
+}

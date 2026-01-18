@@ -1,0 +1,21 @@
+{
+  "path":
+  {
+    "domain":"",
+    "img":"/assets/img/",
+    "css":"/assets/css/",
+    "js":"/assets/js/",
+    "ico":"",
+    "appico":""
+  },
+  "og":
+  {
+    "img":"https://",
+    "url":""
+  },
+  "link":
+  {
+    "_comment_":"ホーム",
+    "home":"/"
+  }
+}

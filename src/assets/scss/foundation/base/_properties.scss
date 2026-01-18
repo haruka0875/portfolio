@@ -1,0 +1,62 @@
+@charset "utf-8";
+
+// /**
+//  * define valiables
+//  * 各scssファイルでよく使う値を変数定義
+//  */
+  //ブレイクポイント
+  $breakPoint: 750;
+
+  // デザインのコンテンツ幅（デフォルトのサイトの幅）
+  $contentsPcWidth: 1366;
+  $contentsSpWidth: 750;
+
+  //baseのfont-size
+  $base_fs: 16;
+
+:root{
+
+  // デザインのコンテンツ幅（デフォルトのサイトの幅）
+  --contentsPcWidth: $contentsPcWidth;
+
+  //サイトカラー
+  --color_primary: #019e95;
+
+  //サイトの背景カラー
+  --color_bg: #f7f7f7;
+
+  //サイトのボーダーカラー
+  --color_border: #ddd;
+
+  //サイトのフォントカラー
+  --color_txt: #000;
+
+  //リンクの設定
+  --color_lnk: #000;//リンクのカラー
+  --link_deco: none;//リンクのデコレーション設定
+
+  //フォーム系
+  --color_key: #15a9d8;
+  --color_placeholder: #e2e2e2;
+  --color_form: #fff;
+  --color_contents: #eeeceb;
+  --color_consultant: #d29b00;
+  --color_researcher: #1b4b7d;
+
+  --imgPath: "/assets/img/";
+  --font-family-basic: "Noto Sans JP",
+    "ヒラギノ角ゴ ProN W3",         /* Japanese font for MAC OS X v10.5 or later*/
+    "Hiragino Kaku Gothic ProN",
+    "ヒラギノ角ゴ Pro W3",         /* Japanese font for the previous MAC OS X v10.4*/
+    "Hiragino Kaku Gothic Pro",
+    "ヒラギノ丸ゴ ProN W4",         /* Japanese font for MAC OS X v10.5 or later*/
+    "Hiragino Maru Gothic ProN",
+    "ヒラギノ丸ゴ Pro W4",         /* Japanese font for the previous MAC OS X v10.4*/
+    "Hiragino Maru Gothic Pro",
+    "メイリオ",                  /* Japanese font for Windows8/7/Vista*/
+    "Meiryo",
+    "ＭＳ Ｐゴシック",            /* Japanese font for the previous WindowsXP*/
+    "MS PGothic",
+    sans-serif                  /* others*/
+  ;
+}

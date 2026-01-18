@@ -1,0 +1,38 @@
+@charset "utf-8";
+@use "sass:math";
+@use "foundation/_mixin-all" as *;
+
+
+.m-titleLv2 {
+  position: relative;
+  padding-top: clampRem(100);
+  margin-top: clampRem(-100);
+  font-size: clampRem(38);
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 2.5px;
+  opacity: 0;
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+  transform: translateY(100%);
+  @include sp {
+    padding-top: spVw(150);
+    margin-top: spVw(-100);
+    font-size: spVw(45);
+    line-height: 1.5;
+  }
+  &::after {
+    position: absolute;
+    bottom: clampRem(-50);
+    left: 50%;
+    display: block;
+    content: "ー";
+    transform: translateX(-50%);
+    @include sp {
+      bottom: spVw(-50);
+    }
+  }
+  &.is-active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
