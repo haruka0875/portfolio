@@ -119,7 +119,7 @@
           <div class="p-topKv__box">
             <div class="p-topKv__name">
               <span>Frontend Engineer</span>
-              須長 明花
+              はるか
             </div>
             <p class="p-topKv__text">
               ユーザー体験を大切にした<br>Webフロントエンド開発をしています。
@@ -198,12 +198,9 @@
             <span class="p-topHistory__date">
               2014年 - 2017年
             </span>
-            <div class="p-topHistory__name">実践女子大学<span>文学部 美学美術史学科</span></div>
+            <div class="p-topHistory__name">大学</span></div>
             <p class="m-text">
-              2014年 - 2017年3月卒業。<br>
-              美学・美術史学科を専攻。<br>
-              絵画が描かれた時代や宗教、作者の人生について、歴史的・文学的観点から読み解く研究を行いました。<br>
-              卒業論文では「九相図」をテーマに執筆しました。
+              2014年 - 2017年3月卒業。
             </p>
             <div class="p-topHistory__line"></div>
           </div>
@@ -212,7 +209,7 @@
               2017年 - 2018年
             </span>
             <div class="p-topHistory__name">
-              株式会社スタイラジー
+              1社目入社
             </div>
             <p class="m-text">
               2017年 - 2018年12月退職。<br>
@@ -227,7 +224,7 @@
               2019年 - 現職
             </span>
             <div class="p-topHistory__name">
-              株式会社サンカクカンパニー
+              2社目
             </div>
             <p class="m-text">
               2019年1月から入社。<br>
@@ -331,11 +328,11 @@
         <h2 class="m-titleLv2">Works</h2>
         <div class="p-topWork" id="app">
           <!-- タグフィルタ（All + 各タグ） -->
-          <h3 class="m-titleLv3 text-left">Filter</h3>
-          <div class="p-topWork__filter">
+          <!-- <h3 class="m-titleLv3 text-left">Filter</h3> -->
+          <!-- <div class="p-topWork__filter">
             <button @click="filterByTag(null)" :class="{ active: !selectedTag }">All</button>
             <button v-for="tag in allTags" :key="tag"  @click="filterByTag(tag)" :class="{ active: selectedTag === tag }">{{ tag }}</button>
-          </div>
+          </div> -->
           <!-- 制作実績一覧 -->
           <ul class="p-topWork__list">
             <li class="p-topWork__listItem" v-for="work in filteredWorks" :key="work.id">
@@ -345,16 +342,59 @@
                 </div>
                 <div class="p-topWork__block">
                   <p class="p-topWork__ttl">{{ work.ttl }}</p>
-                  <p class="m-text">
-                    {{ work.text }}
-                  </p>
-                  <div class="p-topWork__tag">
-                    <span v-for="tag in work.tags" :key="tag">{{ tag }}</span>
-                  </div>
                 </div>
               </a>
             </li>
           </ul>
+          <div class="p-topWork__explanation">
+            <dl class="mt0">
+              <dt>概要</dt>
+              <dd>20代〜30代女性をターゲットに、<br>「サクラ × 大人の美しさ」をテーマにした化粧品ブランドサイトを制作。<br>可愛らしさに寄りすぎず、<br>上品で洗練された印象になるよう設計しました。</dd>
+            </dl>
+            <dl>
+              <dt>目的</dt>
+              <dd>・ブランドの世界観を伝える</dd>
+              <dd>・商品の魅力を視覚的に訴求</dd>
+            </dl>
+            <dl>
+              <dt>デザインのポイント</dt>
+              <dd>・くすみピンク → 女性らしさ</dd>
+              <dd>・明朝体で高級感を演出</dd>
+              <dd>・余白を多く取り、上品な印象に</dd>
+              <dd>・情報を詰め込みすぎず、視線誘導を意識</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="p-topWork">
+          <div class="p-topWork__img">
+            <a href="./assets/img/site.jpg" target="_blank">
+            <img src="./assets/img/site.jpg" class="">
+            </a>
+          </div>
+          <div class="p-topWork__explanation">
+            <dl class="mt0">
+              <dt>概要</dt>
+              <dd>
+                高級感のあるチョコレートブランドサイトを制作。<br>
+                上質で洗練された世界観を重視し、<br>
+                特別感や贅沢なひとときが伝わるデザインに仕上げました。<br>
+                (デザインのみ)
+              </dd>
+            </dl>
+            <dl>
+              <dt>目的</dt>
+              <dd>・ブランドの世界観を伝える</dd>
+              <dd>・商品の魅力を視覚的に訴求</dd>
+            </dl>
+            <dl>
+              <dt>デザインのポイント</dt>
+              <dd>・ダークブラウン（#3E2723）をベースに使用し、重厚感と高級感を演出</dd>
+              <dd>・ゴールドをアクセントに取り入れ、特別感と華やかさを表現</dd>
+              <dd>・明朝体（セリフ体）を採用し、上品で洗練された印象に</dd>
+              <dd>・余白を大きく取り、落ち着きと高級感のあるレイアウトに設計</dd>
+              <dd>・報を整理し、視線誘導を意識した構成で商品の魅力を引き立てる</dd>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
@@ -370,10 +410,6 @@
               <i class="fa-regular fa-envelope"></i>
               <a href="mailto:adjgwmw@gmail.com">adjgwmw@gmail.com</a>
             </li>
-            <li class="p-topCont__listItem js-block">
-              <i class="fa-solid fa-tty"></i>
-              <a href="tel:09063073540">090-6307-3540</a>
-            </li>
           </ul>
         </div>
       </div>
@@ -384,7 +420,7 @@
 
   <!-- ===== Footer ===== -->
 <footer class="l-footer">
-  © 2026 Portfolio. Made with by 須長明花
+  © 2026 Portfolio. Made with by Haruka
 </footer>
 <script src="./assets/js/bundle.js"></script>
 </body>
